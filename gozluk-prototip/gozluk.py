@@ -15,9 +15,9 @@ import pyttsx3
 MODEL = "claude-haiku-5-5"  # ucuz ve hızlı
 KAMERA = int(os.getenv("KAMERA", "0"))
 PROMPT = (
-    "Görme engelli birine yardım eden bir gözlüğün kamerasısın. "
+    "Bir akıllı gözlüğün kamerasısın, kullanıcının gördüğünü görüyorsun. "
     "Görüntüde ne olduğunu Türkçe, en fazla 2 kısa cümleyle anlat. "
-    "Yazı varsa oku. Önemli engel veya tehlike varsa önce onu söyle."
+    "Yazı varsa oku, yabancı dildeyse Türkçeye çevir."
 )
 
 client = anthropic.Anthropic()

@@ -1,5 +1,7 @@
 # Gözlük taslağı
 
+Amaç: günlük kullanım için akıllı gözlük asistanı (ne gördüğünü anlatır, yazıları okur ve çevirir).
+
 ## Blok şema
 
 ```
