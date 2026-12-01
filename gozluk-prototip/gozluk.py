@@ -40,6 +40,7 @@ def acikla(b64):
     r = client.messages.create(
         model=MODEL,
         max_tokens=150,
+        thinking={"type": "disabled"},  # Haiku 5.5'te varsayilan acik; maliyet ve kesilme riski
         messages=[{
             "role": "user",
             "content": [
@@ -49,7 +50,7 @@ def acikla(b64):
             ],
         }],
     )
-    return r.content[0].text
+    return "".join(b.text for b in r.content if b.type == "text")
 
 
 def main():
