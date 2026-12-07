@@ -1,0 +1,32 @@
+@page "{slug}"
+@model ToprakPortfolio.Pages.Projeler.DetayModel
+@{ ViewData["Title"] = Model.Project.Title; }
+
+<section class="page-head">
+    <div class="container narrow">
+        <a asp-page="/Projeler/Index" class="link">← Tüm projeler</a>
+        <h1>@Model.Project.Title</h1>
+        <span class="badge">@Model.Project.Status</span>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container narrow prose">
+        <p class="lead">@Model.Project.Summary</p>
+        <p>@Model.Project.Description</p>
+        <h3>Kullanılan teknolojiler</h3>
+        <div class="tags">
+            @foreach (var t in Model.Project.Tags)
+            {
+                <a asp-page="/Projeler/Index" asp-route-tag="@t">@t</a>
+            }
+        </div>
+        <div class="hero-actions">
+            @if (Model.Project.Url is not null)
+            {
+                <a href="@Model.Project.Url" target="_blank" rel="noopener" class="btn">Kaynak Kodu ↗</a>
+            }
+            <a asp-page="/Iletisim" asp-route-konu="Proje" class="btn btn-ghost">Benzer bir proje istiyorum</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,54 @@
+@page
+@model IletisimModel
+@{ ViewData["Title"] = "İletişim"; }
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">İletişim</p>
+        <h1>Birlikte bir şey inşa edelim</h1>
+        <p class="lead">Proje, staj ya da sadece merhaba — formu doldur, sana dönüş yapayım.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container two-col">
+        <div>
+            <h3>Bana ulaş</h3>
+            <ul class="contact-list">
+                <li>📍 @Model.Profile.Location</li>
+                <li>💻 <a href="@Model.Profile.GitHubUrl" target="_blank" rel="noopener">github.com/toprak081</a></li>
+                <li>⏱️ Genellikle 24 saat içinde yanıt veririm</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            @if (Model.Success is not null)
+            {
+                <div class="alert">✅ @Model.Success</div>
+            }
+            <form method="post" class="form" novalidate>
+                <div asp-validation-summary="ModelOnly" class="error"></div>
+
+                <label asp-for="Input.Name"></label>
+                <input asp-for="Input.Name" placeholder="Adınız Soyadınız" />
+                <span asp-validation-for="Input.Name" class="error"></span>
+
+                <label asp-for="Input.Email"></label>
+                <input asp-for="Input.Email" type="email" placeholder="ornek@mail.com" />
+                <span asp-validation-for="Input.Email" class="error"></span>
+
+                <label asp-for="Input.Subject"></label>
+                <select asp-for="Input.Subject" asp-items="@(new SelectList(IletisimModel.Subjects))">
+                    <option value="">Seçiniz…</option>
+                </select>
+                <span asp-validation-for="Input.Subject" class="error"></span>
+
+                <label asp-for="Input.Message"></label>
+                <textarea asp-for="Input.Message" rows="5" placeholder="Projenizden kısaca bahsedin…"></textarea>
+                <span asp-validation-for="Input.Message" class="error"></span>
+
+                <button type="submit" class="btn">Gönder →</button>
+            </form>
+        </div>
+    </div>
+</section>

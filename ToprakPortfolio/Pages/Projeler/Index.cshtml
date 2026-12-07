@@ -1,0 +1,31 @@
+@page
+@model ToprakPortfolio.Pages.Projeler.IndexModel
+@{ ViewData["Title"] = "Projeler"; }
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">Portfolyo</p>
+        <h1>Projelerim</h1>
+        <p class="lead">Öğrendiklerimi gerçek projelere dönüştürdüğüm çalışmalar.</p>
+        <div class="filters">
+            <a asp-page="/Projeler/Index" class="@(Model.Tag is null ? "active" : "")">Tümü</a>
+            @foreach (var t in Model.AllTags)
+            {
+                <a asp-page="/Projeler/Index" asp-route-tag="@t" class="@(t == Model.Tag ? "active" : "")">@t</a>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container cards">
+        @foreach (var pr in Model.Projects)
+        {
+            <partial name="_ProjectCard" model="pr" />
+        }
+        @if (Model.Projects.Count == 0)
+        {
+            <p class="muted">Bu etikete ait proje bulunamadı.</p>
+        }
+    </div>
+</section>
