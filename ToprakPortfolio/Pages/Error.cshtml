@@ -1,11 +1,11 @@
 @page
 @model ErrorModel
-@{ ViewData["Title"] = "Hata"; }
+@{ ViewData["Title"] = "Bulunamadı"; }
 
-<section class="page-head">
-    <div class="container narrow">
-        <h1>Bir şeyler ters gitti 😕</h1>
-        <p class="lead">Aradığınız sayfa bulunamadı ya da bir hata oluştu.</p>
-        <a asp-page="/Index" class="btn">Ana sayfaya dön</a>
+<section class="page-head full">
+    <div class="wrap">
+        <p class="label">Hata</p>
+        <h1 class="display-sm">Bu sayfa mevcut değil.</h1>
+        <div class="hero-actions"><a asp-page="/Index" class="btn">Ana sayfa <span>→</span></a></div>
     </div>
 </section>

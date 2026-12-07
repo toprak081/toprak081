@@ -30,7 +30,7 @@ public class IletisimModel(IContactService contact, IProfileService profile) : P
         if (!ModelState.IsValid) return Page();
 
         await contact.SaveAsync(Input);
-        Success = $"Teşekkürler {Input.Name}! Mesajın bana ulaştı, en kısa sürede dönüş yapacağım.";
+        Success = $"Teşekkürler {Input.Name}. Mesajınız ulaştı, en kısa sürede dönüş yapacağım.";
         return RedirectToPage();
     }
 }

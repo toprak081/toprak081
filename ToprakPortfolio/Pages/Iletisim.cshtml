@@ -3,51 +3,51 @@
 @{ ViewData["Title"] = "İletişim"; }
 
 <section class="page-head">
-    <div class="container">
-        <p class="eyebrow">İletişim</p>
-        <h1>Birlikte bir şey inşa edelim</h1>
-        <p class="lead">Proje, staj ya da sadece merhaba — formu doldur, sana dönüş yapayım.</p>
+    <div class="wrap">
+        <p class="label">İletişim</p>
+        <h1 class="display-sm">Bir problemi birlikte<br />çözelim.</h1>
     </div>
 </section>
 
-<section class="section">
-    <div class="container two-col">
-        <div>
-            <h3>Bana ulaş</h3>
-            <ul class="contact-list">
-                <li>📍 @Model.Profile.Location</li>
-                <li>💻 <a href="@Model.Profile.GitHubUrl" target="_blank" rel="noopener">github.com/toprak081</a></li>
-                <li>⏱️ Genellikle 24 saat içinde yanıt veririm</li>
-            </ul>
-        </div>
+<section class="section tight">
+    <div class="wrap split">
+        <dl class="spec">
+            <dt class="label">Konum</dt><dd>@Model.Profile.Location</dd>
+            <dt class="label">Kaynak kod</dt><dd><a href="@Model.Profile.GitHubUrl" target="_blank" rel="noopener">github.com/toprak081 ↗</a></dd>
+            <dt class="label">Yanıt süresi</dt><dd>Genellikle 24 saat</dd>
+        </dl>
 
-        <div class="card">
+        <div>
             @if (Model.Success is not null)
             {
-                <div class="alert">✅ @Model.Success</div>
+                <div class="notice"><span class="label">Gönderildi</span>@Model.Success</div>
             }
             <form method="post" class="form" novalidate>
                 <div asp-validation-summary="ModelOnly" class="error"></div>
 
-                <label asp-for="Input.Name"></label>
-                <input asp-for="Input.Name" placeholder="Adınız Soyadınız" />
-                <span asp-validation-for="Input.Name" class="error"></span>
-
-                <label asp-for="Input.Email"></label>
-                <input asp-for="Input.Email" type="email" placeholder="ornek@mail.com" />
-                <span asp-validation-for="Input.Email" class="error"></span>
-
-                <label asp-for="Input.Subject"></label>
-                <select asp-for="Input.Subject" asp-items="@(new SelectList(IletisimModel.Subjects))">
-                    <option value="">Seçiniz…</option>
-                </select>
-                <span asp-validation-for="Input.Subject" class="error"></span>
-
-                <label asp-for="Input.Message"></label>
-                <textarea asp-for="Input.Message" rows="5" placeholder="Projenizden kısaca bahsedin…"></textarea>
-                <span asp-validation-for="Input.Message" class="error"></span>
-
-                <button type="submit" class="btn">Gönder →</button>
+                <div class="field">
+                    <label asp-for="Input.Name" class="label"></label>
+                    <input asp-for="Input.Name" autocomplete="name" />
+                    <span asp-validation-for="Input.Name" class="error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Input.Email" class="label"></label>
+                    <input asp-for="Input.Email" type="email" autocomplete="email" />
+                    <span asp-validation-for="Input.Email" class="error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Input.Subject" class="label"></label>
+                    <select asp-for="Input.Subject" asp-items="@(new SelectList(IletisimModel.Subjects))">
+                        <option value="">Seçiniz</option>
+                    </select>
+                    <span asp-validation-for="Input.Subject" class="error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Input.Message" class="label"></label>
+                    <textarea asp-for="Input.Message" rows="5"></textarea>
+                    <span asp-validation-for="Input.Message" class="error"></span>
+                </div>
+                <button type="submit" class="btn">Gönder <span>→</span></button>
             </form>
         </div>
     </div>

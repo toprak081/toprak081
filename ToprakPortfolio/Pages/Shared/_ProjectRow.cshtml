@@ -1,0 +1,8 @@
+@model (int Index, Project Project)
+<a class="row" asp-page="/Projeler/Detay" asp-route-slug="@Model.Project.Slug">
+    <span class="row-num">@Model.Index.ToString("00")</span>
+    <span class="row-title">@Model.Project.Title</span>
+    <span class="row-desc">@Model.Project.Summary</span>
+    <span class="row-meta">@Model.Project.Category</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+</a>

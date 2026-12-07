@@ -3,7 +3,7 @@
 ASP.NET Core 8 **Razor Pages** ile yazılmış kişisel tanıtım / pazarlama sitesi.
 
 ## Sayfalar
-- **Ana Sayfa** – Tanıtım, hakkımda, hizmetler, yetenekler, öne çıkan projeler, "Neden ben?"
+- **Ana Sayfa** – Hero, yaklaşım, yetenekler, seçilmiş projeler, teknoloji, iletişim çağrısı
 - **Projeler** – Tüm projeler, etikete göre filtreleme (`/Projeler?tag=C#`)
 - **Proje Detay** – `/Projeler/Detay/{slug}` (yoksa 404)
 - **İletişim** – Doğrulamalı form, mesajlar `App_Data/messages.json` dosyasına kaydedilir
@@ -11,9 +11,9 @@ ASP.NET Core 8 **Razor Pages** ile yazılmış kişisel tanıtım / pazarlama si
 ## Kullanılan yapılar
 - Dependency Injection (`IProfileService`, `IContactService`)
 - Model doğrulama (Data Annotations, Türkçe hata mesajları)
-- Partial view (`_ProjectCard`), route parametresi, TempData, PRG deseni
+- Partial view (`_ProjectRow`), route parametresi, TempData, PRG deseni
 - Anti-forgery token, özel hata/404 sayfası
-- Kütüphanesiz, mobil uyumlu CSS
+- Kütüphanesiz, mobil uyumlu, siyah-beyaz minimal tasarım (Inter Tight + IBM Plex Mono)
 
 ## Çalıştırma
 ```bash
@@ -24,7 +24,7 @@ Ardından tarayıcıda terminalde yazan adresi açın (ör. http://localhost:5xx
 
 ## Klasör yapısı
 ```
-Models/      -> Project, Skill, Service, ContactMessage
+Models/      -> Project, Capability, TechGroup, Fact, ContactMessage
 Services/    -> ProfileService (site içeriği), ContactService (mesaj kaydı)
 Pages/       -> Index, Projeler/Index, Projeler/Detay, Iletisim, Error
 wwwroot/css  -> site.css

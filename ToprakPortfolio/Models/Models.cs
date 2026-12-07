@@ -2,20 +2,21 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ToprakPortfolio.Models;
 
-public record Skill(string Name, string Category, int Level);
+public record Fact(string Label, string Value);
 
-public record Service(string Icon, string Title, string Description);
+public record Capability(string Number, string Title, string Description, string[] Stack);
+
+public record TechGroup(string Category, string[] Items);
 
 public record Project(
     string Slug,
     string Title,
+    string Category,
     string Summary,
     string Description,
     string[] Tags,
     string? Url,
     string Status);
-
-public record Stat(string Value, string Label);
 
 public class ContactMessage
 {

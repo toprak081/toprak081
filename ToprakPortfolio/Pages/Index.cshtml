@@ -6,140 +6,122 @@
 }
 
 <section class="hero">
-    <div class="container hero-inner">
-        <div>
-            <p class="eyebrow">👋 Merhaba, ben</p>
-            <h1>@p.FullName</h1>
-            <p class="typing"><span>@p.Title</span></p>
-            <p class="lead">
-                Fikrinizi <strong>hızlı, güvenli ve büyümeye hazır</strong> bir yazılıma dönüştürüyorum.
-                C# ve .NET ile sağlam arka uçlar kuruyor, yapay zekâ ile işlerinizi otomatikleştiriyorum.
-            </p>
-            <div class="hero-actions">
-                <a asp-page="/Iletisim" class="btn">Projeni Konuşalım →</a>
-                <a asp-page="/Projeler/Index" class="btn btn-ghost">Projelerimi Gör</a>
-            </div>
-            <p class="meta">📍 @p.Location · 🎓 Bilgisayar Programcılığı</p>
-        </div>
-        <div class="code-card" aria-hidden="true">
-            <div class="dots"><i></i><i></i><i></i></div>
-<pre><code><span class="k">public class</span> <span class="t">Developer</span>
-{
-    <span class="k">public string</span> Name =&gt; <span class="s">"Toprak Ali Şanlı"</span>;
-    <span class="k">public string</span> City =&gt; <span class="s">"Adana"</span>;
-    <span class="k">public string</span>[] Stack =&gt;
-        [<span class="s">"C#"</span>, <span class="s">".NET"</span>, <span class="s">"SQL Server"</span>];
-
-    <span class="k">public string</span> Motto() =&gt;
-        <span class="s">"Learning in public."</span>;
-}</code></pre>
+    <div class="wrap">
+        <p class="label">@p.FullName — @p.Title</p>
+        <h1 class="display">Gerçek problemler<br />için yazılım.</h1>
+        <p class="hero-sub">
+            C# ve .NET ile arka uç sistemleri, veri katmanları ve yapay zekâ destekli
+            otomasyonlar geliştiriyorum. Küçük başlar, sahada çalışana kadar sürdürürüm.
+        </p>
+        <div class="hero-actions">
+            <a asp-page="/Projeler/Index" class="btn">Çalışmaları incele <span>→</span></a>
+            <a asp-page="/Iletisim" class="btn btn-line">İletişime geç</a>
         </div>
     </div>
-</section>
-
-<section class="stats">
-    <div class="container stats-grid">
-        @foreach (var s in p.Stats)
+    <div class="wrap facts">
+        @foreach (var f in p.Facts)
         {
-            <div class="stat"><strong>@s.Value</strong><span>@s.Label</span></div>
+            <div class="fact">
+                <span class="label">@f.Label</span>
+                <span>@f.Value</span>
+            </div>
         }
     </div>
 </section>
 
-<section id="hakkimda" class="section">
-    <div class="container two-col">
+<section id="yaklasim" class="section">
+    <div class="wrap split">
+        <p class="label">01 — Yaklaşım</p>
         <div>
-            <p class="eyebrow">Hakkımda</p>
-            <h2>Öğrenerek değil, <em>üreterek</em> öğreniyorum.</h2>
-        </div>
-        <div class="prose">
-            <p>
-                Adana'da Bilgisayar Programcılığı okuyan bir yazılım geliştiriciyim. C# ve .NET ekosisteminde,
-                özellikle <strong>ASP.NET Core Web API</strong>, <strong>katmanlı mimari</strong> ve
-                <strong>SQL Server</strong> üzerine çalışıyorum.
+            <p class="statement">
+                Yazılım ancak kullanıldığı yerde değer üretir. Her işe en küçük çalışan parçayla
+                başlıyor, onu adım adım güvenilir bir sisteme dönüştürüyorum.
             </p>
-            <p>
-                Yapay zekâyı uygulamalara entegre etmek ve otomasyon benim için ayrı bir tutku. Gerçek bir dükkan için
-                her sabah kendi kendine reklam üretip Instagram'da paylaşan bir sistem kurdum; çünkü iyi yazılım
-                insanların zamanını geri kazandırmalı.
-            </p>
-            <p class="quote">“Still learning. Still building. Still improving.”</p>
+            <div class="columns">
+                <p>
+                    Bilgisayar Programcılığı öğrencisiyim. Çalışmalarımın merkezinde ASP.NET Core Web API,
+                    katmanlı mimari ve SQL Server var. Öğrendiğim her konuyu gerçek bir projeye dönüştürerek
+                    pekiştiriyorum.
+                </p>
+                <p>
+                    Örnek: Bir dükkan için her sabah kendi reklam görselini ve metnini üretip Instagram'da
+                    yayınlayan bir iş akışı kurdum. İnsan müdahalesi gerektirmiyor. Hedefim bu tür sistemleri
+                    .NET uygulamalarının içine taşımak.
+                </p>
+            </div>
         </div>
     </div>
 </section>
 
-<section id="hizmetler" class="section alt">
-    <div class="container">
-        <p class="eyebrow center">Neler Yapabilirim?</p>
-        <h2 class="center">Size sunduğum hizmetler</h2>
-        <div class="cards">
-            @foreach (var s in p.Services)
-            {
-                <article class="card">
-                    <div class="icon">@s.Icon</div>
-                    <h3>@s.Title</h3>
-                    <p>@s.Description</p>
-                </article>
-            }
+<section id="yetenekler" class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <p class="label">02 — Yetenekler</p>
+            <h2>Neler inşa ediyorum</h2>
         </div>
-    </div>
-</section>
-
-<section class="section">
-    <div class="container two-col">
-        <div>
-            <p class="eyebrow">Yetenekler</p>
-            <h2>Teknoloji yığınım</h2>
-            <p class="muted">Her gün biraz daha ileri. Odak noktalarım:</p>
-            <ul class="checks">
-                @foreach (var f in p.Focus)
-                {
-                    <li>@f</li>
-                }
-            </ul>
-        </div>
-        <div class="skills">
-            @foreach (var s in p.Skills)
+        <div class="cap-list">
+            @foreach (var c in p.Capabilities)
             {
-                <div class="skill">
-                    <div class="skill-head"><span>@s.Name</span><small>@s.Category</small></div>
-                    <div class="bar"><i style="width:@(s.Level)%"></i></div>
+                <div class="cap">
+                    <span class="row-num">@c.Number</span>
+                    <h3>@c.Title</h3>
+                    <p>@c.Description</p>
+                    <span class="cap-stack">@string.Join(" / ", c.Stack)</span>
                 </div>
             }
         </div>
     </div>
 </section>
 
-<section class="section alt">
-    <div class="container">
-        <p class="eyebrow center">Portfolyo</p>
-        <h2 class="center">Öne çıkan projeler</h2>
-        <div class="cards">
-            @foreach (var pr in p.Projects.Take(3))
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <p class="label">03 — Çalışmalar</p>
+            <h2>Seçilmiş projeler</h2>
+            <a asp-page="/Projeler/Index" class="text-link">Tümü →</a>
+        </div>
+        <div class="rows">
+            @for (var i = 0; i < p.Projects.Count; i++)
             {
-                <partial name="_ProjectCard" model="pr" />
+                <partial name="_ProjectRow" model="(i + 1, p.Projects[i])" />
             }
         </div>
-        <p class="center"><a asp-page="/Projeler/Index" class="btn btn-ghost">Tüm Projeler →</a></p>
     </div>
 </section>
 
 <section class="section">
-    <div class="container">
-        <p class="eyebrow center">Neden Ben?</p>
-        <h2 class="center">Benimle çalışmanın 3 sebebi</h2>
-        <div class="cards why">
-            <article class="card"><h3>🚀 Hızlı teslim</h3><p>Küçük adımlarla ilerler, her aşamada çalışan bir sürüm gösteririm.</p></article>
-            <article class="card"><h3>🧼 Temiz kod</h3><p>Katmanlı mimari ve okunabilir kod; projeniz yarın da büyüyebilsin.</p></article>
-            <article class="card"><h3>🤝 Açık iletişim</h3><p>Teknik jargona boğmadan, ne yaptığımı her zaman anlaşılır anlatırım.</p></article>
+    <div class="wrap split">
+        <p class="label">04 — Teknoloji</p>
+        <div class="tech">
+            @foreach (var g in p.Tech)
+            {
+                <div>
+                    <p class="label">@g.Category</p>
+                    <ul>
+                        @foreach (var item in g.Items)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </div>
+            }
+            <div>
+                <p class="label">Şu an</p>
+                <ul>
+                    @foreach (var f in p.Focus)
+                    {
+                        <li>@f</li>
+                    }
+                </ul>
+            </div>
         </div>
     </div>
 </section>
 
 <section class="cta">
-    <div class="container cta-inner">
-        <h2>Bir fikriniz mi var? Birlikte hayata geçirelim.</h2>
-        <p>Staj, freelance proje ya da iş birliği — her teklife açığım.</p>
-        <a asp-page="/Iletisim" class="btn btn-light">Hemen Mesaj Gönder</a>
+    <div class="wrap">
+        <p class="label">Staj · Proje · İş birliği</p>
+        <h2 class="display">Birlikte inşa edelim.</h2>
+        <a asp-page="/Iletisim" class="btn btn-dark">Mesaj gönder <span>→</span></a>
     </div>
 </section>
